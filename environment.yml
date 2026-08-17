@@ -1,0 +1,34 @@
+# BuildAgent 建工智脑 — conda 虚拟环境定义
+# 创建：conda env create -f environment.yml
+# 激活：conda activate buildagent
+# 更新：conda env update -f environment.yml --prune
+name: buildagent
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # ---- Web 框架 ----
+      - fastapi>=0.115
+      - "uvicorn[standard]>=0.30"
+      - sse-starlette>=2.1
+      # ---- 配置与数据模型 ----
+      - pydantic>=2.7
+      - pydantic-settings>=2.3
+      - python-dotenv>=1.0
+      # ---- LangChain / LangGraph 编排 ----
+      - langchain>=0.3
+      - langchain-core>=0.3
+      - langchain-openai>=0.2
+      - langgraph>=0.2
+      # ---- MCP 数据层 ----
+      - mcp>=1.2
+      - langchain-mcp-adapters>=0.1
+      # ---- A2A（仅用于连接 RAG 节点）----
+      - a2a-sdk>=0.2
+      # ---- 基础设施 ----
+      - httpx>=0.27
+      - pymysql>=1.1
+      - grandalf>=0.8
